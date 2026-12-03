@@ -24,7 +24,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--
 #ident h1{font:800 clamp(26px,4vw,40px)/1 var(--display);letter-spacing:-.02em;margin:0;text-transform:uppercase}
 #ident .sub{color:var(--dim);margin-top:8px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 #ident .sub em{color:var(--accent);font-style:normal}
-#ident .hint{margin-top:14px;font-size:11px;color:var(--dim);max-width:36ch}
+#ident .hint{margin-top:14px;font-size:12px;color:var(--dim);max-width:36ch}
 #ident .hint kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--fg)}
 #read{top:0;right:0;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 0;text-align:right;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;display:grid;gap:3px}
 #read b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
@@ -39,12 +39,12 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--
 .label>span{display:flex;flex-direction:column;align-items:center;gap:2px;transform:translate(-50%,calc(-100% - 10px));white-space:nowrap;text-transform:uppercase;letter-spacing:.14em;font-size:11px;transition:opacity .3s}
 .label>span::after{content:"";width:1px;height:14px;background:var(--line)}
 .label b{font:700 13px/1 var(--display);letter-spacing:.06em}
-.label small{color:var(--dim);font-size:10px}
-.label.far>span{opacity:.4;font-size:9px}
-.label.far b{font-size:10px}
+.label small{color:var(--dim);font-size:11px}
+.label.far>span{opacity:.4;font-size:11px}
+.label.far b{font-size:11px}
 .label.galaxy{pointer-events:none}
-.label.galaxy>span{opacity:.5;font-size:9px;letter-spacing:.2em}
-.label.galaxy b{font-size:10px;color:var(--violet)}
+.label.galaxy>span{opacity:.5;font-size:11px;letter-spacing:.2em}
+.label.galaxy b{font-size:11px;color:var(--violet)}
 .label.galaxy small{display:none}
 .label.moon>span{transform:translate(-50%,calc(-100% - 6px))}
 .label.moon b{font-size:11px;color:var(--accent)}
@@ -56,26 +56,26 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--
 #banner strong{display:block;font:800 clamp(34px,9vw,96px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;margin-top:8px;text-shadow:0 0 40px rgba(120,233,255,.5)}
 #panel{position:fixed;z-index:4;top:0;right:0;bottom:0;width:min(460px,100%);padding:calc(24px + env(safe-area-inset-top,0px)) 26px calc(100px + env(safe-area-inset-bottom,0px));background:var(--glass);backdrop-filter:blur(20px);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .7s cubic-bezier(.2,.9,.2,1);overflow-y:auto;overscroll-behavior:contain}
 #panel.show{transform:none}
-#panel .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+#panel .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;font:inherit;padding:6px 12px;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
 #panel .close:hover,#panel .close:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-#panel .eyebrow{display:block;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+#panel .eyebrow{display:block;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
 #panel h2{font:800 clamp(30px,5vw,44px)/1 var(--display);margin:8px 0 6px;letter-spacing:-.02em;text-wrap:balance}
 #panel .orbit{color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;font-variant-numeric:tabular-nums}
 #panel p{max-width:60ch;margin:0 0 14px;color:#c7d0e6}
 #panel h3{font:700 15px/1.2 var(--display);margin:0 0 8px;letter-spacing:.02em}
 #panel section{margin:0 0 22px}
-#panel .credit{margin-top:28px;font-size:10px;color:var(--dim)}
+#panel .credit{margin-top:28px;font-size:11px;color:var(--dim)}
 #panel .credit a{color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--fg)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .stats div{border-top:1px solid var(--line);padding-top:10px}
 .stats b{display:block;font:800 26px/1 var(--display);color:var(--accent)}
-.stats span{font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.stats span{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 .timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line);display:grid;gap:22px}
 .timeline>li{position:relative;transition:background .3s;border-radius:8px}
 .timeline>li::before{content:"";position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
-.timeline .when{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.timeline .when{font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
 .timeline .where{color:var(--accent);font-size:12px}
 .timeline ul{margin:8px 0 0;padding-left:16px;color:#c7d0e6}
 .timeline ul li{margin:2px 0}
