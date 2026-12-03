@@ -98,6 +98,12 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--
 #boot p{margin:0;opacity:0;animation:bl .3s forwards}
 #boot p:nth-child(2){animation-delay:.25s}#boot p:nth-child(3){animation-delay:.5s}#boot p:nth-child(4){animation-delay:.75s;color:var(--accent)}
 @keyframes bl{to{opacity:1}}
+#cta{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;pointer-events:none;display:flex;align-items:center;gap:12px;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);white-space:nowrap;opacity:0;transition:opacity .6s;animation:ctaIn 1s 1.2s both}
+#cta i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes ctaIn{to{opacity:1}}
+#boot:not(.off)~#cta,body.flown #cta{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){#cta,#cta i{animation:none;opacity:1}body.flown #cta{opacity:0}}
 /* Surface mode: the panel becomes a hologram anchored to a projector in the 3D scene (JS sets its transform every frame on desktop; phones keep the bottom sheet). */
 body.surf #panel{display:flex;flex-direction:column;overflow:hidden;backdrop-filter:none;background:linear-gradient(180deg,rgba(120,233,255,.18),rgba(4,10,24,.6) 16%,rgba(4,10,24,.6) 84%,rgba(120,233,255,.18));border:1px solid rgba(120,233,255,.55);box-shadow:0 0 36px rgba(120,233,255,.22),inset 0 0 50px rgba(120,233,255,.07);color:#d9f8ff;text-shadow:0 0 8px rgba(120,233,255,.5)}
 body.surf #panel::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
@@ -143,6 +149,8 @@ body.surf #panel .close{color:var(--accent)}
   <span>Velocity <b id="rVel">0.000 c</b></span>
   <span>Position <b id="rPos">0 0 0</b></span>
 </div>
+
+<div id="cta" class="hud" aria-hidden="true"><i></i>Click any planet to land on it</div>
 
 <div id="banner"><small id="bSmall">Spooling warp core</small><strong id="bBig">Earth</strong></div>
 
@@ -771,6 +779,7 @@ const TS = RM ? 0.35 : 1;
 const easeIO = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, easeIn = x => x * x * x, easeOut = x => 1 - Math.pow(1 - x, 3);
 function warpTo(p) {
   if (warp || descent || p === current) return;
+  document.body.classList.add('flown');
   leaveSurface();
   warp = { to: p, t: 0 };
   $('panel').classList.remove('show');
